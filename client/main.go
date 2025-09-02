@@ -3,6 +3,7 @@ package main
 import (
 	"log"
 
+	pb "github.com/krishna102001/grpc-demo/proto"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
 )
@@ -19,11 +20,11 @@ func main() {
 
 	defer conn.Close()
 
-	// client := pb.NewGreetServiceClient(conn)
+	client := pb.NewGreetServiceClient(conn)
 
 	// names := &pb.NameList{
 	// 	Names: []string{"krishna","kant","roshini"},
 	// }
 
-	// callSayHello(client)
+	callSayHello(client)
 }
