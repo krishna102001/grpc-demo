@@ -22,9 +22,10 @@ func main() {
 
 	client := pb.NewGreetServiceClient(conn)
 
-	// names := &pb.NameList{
-	// 	Names: []string{"krishna","kant","roshini"},
-	// }
+	names := &pb.NameList{
+		Message: []string{"krishna", "shubham", "roshini"},
+	}
 
-	callSayHello(client)
+	// callSayHello(client)
+	callSayHelloServerStream(client, names)
 }
